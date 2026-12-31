@@ -68,6 +68,3 @@ for vowel in vowels:
         vowel_data[vowel][i] = vowels[vowel]["emotion_frequency"][i] / vowels[vowel]["vowel_frequency"]
 
 print(vowel_data)
-           
-
-

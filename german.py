@@ -19,11 +19,11 @@ word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11)
 
 # dict that maps our values to German spellings that produce that sou change German spelling to our vowel sounds
 vowel_sound_spellings = {
-    "a": ["a", "aa", "ah"] # Vater
-    "e": ["e", "ee", "eh"]  # mehr
-    "i": ["ie", "ih", "ieh"]  # Kino
-    "oh": ["o", "oo", "oh"]  # Boot
-    "oo": ["u", "uh"]  # Zukunft
+    "a": ["a", "aa", "ah"], # Vater
+    "e": ["e", "ee", "eh"],  # mehr
+    "i": ["ie", "ih", "ieh"],  # Kino
+    "o": ["o", "oo", "oh"],  # Boot
+    "u": ["u", "uh"]  # Zukunft
 }
 
 # takes word and returns only the first vowel sound, otherwise None
@@ -31,8 +31,8 @@ vowel_sound_spellings = {
 def get_first_vowel(word):
     for i in range(len(word)):
         slice = word[:i]
-        for sound, spelling_array in vowel_sound_spellings:
-            for spelling in spelling_array:
+        for sound in vowel_sound_spellings:
+            for spelling in sound:
                 if spelling in slice:
                     return sound
     return None
@@ -58,8 +58,3 @@ for vowel in vowels:
         vowel_data[vowel][i] = vowels[vowel]["emotion_frequency"][i] / vowels[vowel]["vowel_frequency"]
 
 print(vowel_data)
-
-
-           
-
-
