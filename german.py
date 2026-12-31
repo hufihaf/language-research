@@ -17,7 +17,8 @@ words = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
 word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11), dtype=int)
 
 
-# dict that maps our values to German spellings that produce that sou change German spelling to our vowel sounds
+
+# dict that maps vowels to spellings that produce that vowel sound in the language
 vowel_sound_spellings = {
     "a": ["a", "aa", "ah"], # Vater
     "e": ["e", "ee", "eh"],  # mehr
