@@ -32,10 +32,15 @@ for path in txt_lexicon_paths:
     df = df.drop(columns=last_col) # drop the last column
     df = df.rename(columns={first_col: "word"}) # change label
 
+    # some translations hold several words separated by commas ("upotpuniti, dopuna").
+    # np.loadtxt in the language scripts can't read those quoted fields, so drop the rows.
+    multi_word = df["word"].str.contains(",")
+    df = df[~multi_word]
+
     # renaming to csv and outputting to csv dir
     out_path = csv_lexicon_directory / f"{path.stem}.csv"
     df.to_csv(out_path, index=False, encoding="utf-8")
-    print(f"{path.name} -> {out_path.name}")
+    print(f"{path.name} -> {out_path.name} (dropped {multi_word.sum()} multi-word rows)")
 
 # make english csv
 english_df = pd.read_csv(txt_lexicon_paths[0], # any file works, so using first one

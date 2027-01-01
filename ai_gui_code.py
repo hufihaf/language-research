@@ -47,7 +47,7 @@ def load_languages():
     os.chdir(FOLDER)                # so scripts can open files next to them
     try:
         for name in LANGUAGES:
-            script = FOLDER / f"{name}.py"
+            script = FOLDER / "language_scripts" / f"{name}.py"
             try:
                 found = [v for v in runpy.run_path(str(script), run_name="__main__").values()
                          if is_result(v)]

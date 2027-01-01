@@ -11,20 +11,19 @@ import numpy as np
 #  "u" = "oo" sound
 vowels = {vowel_sound: {"emotion_frequency": np.zeros(10, dtype=int), "vowel_frequency": 0} for vowel_sound in "aeiou"}
 
-path = Path(__file__).resolve().parent / "csv_lexicons" / "German-NRC-EmoLex.csv"
+path = Path(__file__).resolve().parent.parent / "csv_lexicons" / "Korean-NRC-EmoLex.csv"
 
 words = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
 word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11), dtype=int)
 
 
-
 # dict that maps vowels to spellings that produce that vowel sound in the language
 vowel_sound_spellings = {
-    "a": ["a", "aa", "ah"], # Vater
-    "e": ["e", "ee", "eh"],  # mehr
-    "i": ["ie", "ih", "ieh"],  # Kino
-    "o": ["o", "oo", "oh"],  # Boot
-    "u": ["u", "uh"]  # Zukunft
+    "a": ["ㅏ", "ㅑ", "ㅘ"],                          # 바다 (sea)
+    "e": ["ㅔ", "ㅐ", "ㅖ", "ㅒ", "ㅞ", "ㅙ", "ㅚ"],  # 개 (dog)
+    "i": ["ㅣ", "ㅟ"],                                # 집 (house)
+    "o": ["ㅗ", "ㅛ"],                                # 꽃 (flower)
+    "u": ["ㅜ", "ㅠ"]                                 # 물 (water)
 }
 
 # takes word and returns only the first vowel sound, otherwise None

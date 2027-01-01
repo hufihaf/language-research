@@ -11,7 +11,7 @@ import numpy as np
 #  "u" = "oo" sound
 vowels = {vowel_sound: {"emotion_frequency": np.zeros(10, dtype=int), "vowel_frequency": 0} for vowel_sound in "aeiou"}
 
-path = Path(__file__).resolve().parent / "csv_lexicons" / "French-NRC-EmoLex.csv"
+path = Path(__file__).resolve().parent.parent / "csv_lexicons" / "Bosnian-NRC-EmoLex.csv"
 
 words = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
 word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11), dtype=int)
@@ -19,11 +19,11 @@ word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11)
 
 # dict that maps vowels to spellings that produce that vowel sound in the language
 vowel_sound_spellings = {
-    "a": ["a", "à", "â", "oi"],                          # chat, moi
-    "e": ["é", "è", "ê", "ë", "ai", "ei", "er", "ez"],   # école, lait
-    "i": ["i", "î", "ï", "y", "ui"],                     # vie, nuit
-    "o": ["o", "ô", "au", "eau"],                        # eau
-    "u": ["ou", "où", "oû"]                              # rouge
+    "a": ["a"], # glava
+    "e": ["e"], # selo
+    "i": ["i"], # riba
+    "o": ["o"], # voda
+    "u": ["u"]  # ruka
 }
 
 # takes word and returns only the first vowel sound, otherwise None

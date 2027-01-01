@@ -11,19 +11,20 @@ import numpy as np
 #  "u" = "oo" sound
 vowels = {vowel_sound: {"emotion_frequency": np.zeros(10, dtype=int), "vowel_frequency": 0} for vowel_sound in "aeiou"}
 
-path = Path(__file__).resolve().parent / "csv_lexicons" / "Georgian-NRC-EmoLex.csv"
+path = Path(__file__).resolve().parent.parent / "csv_lexicons" / "German-NRC-EmoLex.csv"
 
 words = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
 word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11), dtype=int)
 
 
+
 # dict that maps vowels to spellings that produce that vowel sound in the language
 vowel_sound_spellings = {
-    "a": ["ა"], # მამა (mama, father)
-    "e": ["ე"], # ხე (khe, tree)
-    "i": ["ი"], # თითი (titi, finger)
-    "o": ["ო"], # დრო (dro, time)
-    "u": ["უ"]  # ბუ (bu, owl)
+    "a": ["a", "aa", "ah"], # Vater
+    "e": ["e", "ee", "eh"],  # mehr
+    "i": ["ie", "ih", "ieh"],  # Kino
+    "o": ["o", "oo", "oh"],  # Boot
+    "u": ["u", "uh"]  # Zukunft
 }
 
 # takes word and returns only the first vowel sound, otherwise None

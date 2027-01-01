@@ -11,7 +11,7 @@ import numpy as np
 #  "u" = "oo" sound
 vowels = {vowel_sound: {"emotion_frequency": np.zeros(10, dtype=int), "vowel_frequency": 0} for vowel_sound in "aeiou"}
 
-path = Path(__file__).resolve().parent / "csv_lexicons" / "Hungarian-NRC-EmoLex.csv"
+path = Path(__file__).resolve().parent.parent / "csv_lexicons" / "Italian-NRC-EmoLex.csv"
 
 words = np.loadtxt(path, delimiter=",", skiprows=1, usecols=0, dtype=str)
 word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11), dtype=int)
@@ -19,11 +19,11 @@ word_emotions = np.loadtxt(path, delimiter=",", skiprows=1, usecols=range(1, 11)
 
 # dict that maps vowels to spellings that produce that vowel sound in the language
 vowel_sound_spellings = {
-    "a": ["a", "á"],  # ház (house)
-    "e": ["e", "é"],  # kéz (hand)
-    "i": ["i", "í"],  # víz (water)
-    "o": ["o", "ó"],  # jó (good)
-    "u": ["u", "ú"]   # út (road)
+    "a": ["a", "à", "ia", "ua", "ià", "uà"],             # casa, ciao
+    "e": ["e", "è", "é", "ie", "ue", "iè", "ué"],        # bene, piede
+    "i": ["i", "ì", "ui"],                               # vino
+    "o": ["o", "ò", "io", "uo", "iò", "uò"],             # sole, uomo
+    "u": ["u", "ù", "iu", "iù"]                          # luna, più
 }
 
 # takes word and returns only the first vowel sound, otherwise None
