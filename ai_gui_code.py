@@ -17,8 +17,9 @@ import streamlit as st
 FOLDER = Path(__file__).resolve().parent
 
 # Only these scripts are run, so transform_data.py is never touched.
-LANGUAGES = ["bosnian", "croatian", "english", "esperanto", "finnish",
-             "georgian", "german", "serbian", "spanish", "turkish"]
+LANGUAGES = ["bosnian", "croatian", "czech", "english", "esperanto",
+             "finnish", "french", "georgian", "german", "hungarian",
+             "italian", "korean", "polish", "serbian", "spanish", "turkish"]
 VOWELS = ["a", "e", "i", "o", "u"]
 
 # Must match the order of the numbers in your lists.
@@ -26,7 +27,9 @@ EMOTIONS = ["anger", "anticipation", "disgust", "fear", "joy",
             "negative", "positive", "sadness", "surprise", "trust"]
 
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac",
-          "#008a17", "#6a4ce2", "#ec4647", "#7a7f87", "#7a4a2b"]
+          "#008a17", "#6a4ce2", "#ec4647", "#7a7f87", "#7a4a2b",
+          "#00a3c4", "#b5179e", "#9ab000", "#1b3a8c", "#d4a373",
+          "#4d4d4d"]
 
 
 def is_result(value):
