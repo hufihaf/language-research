@@ -67,4 +67,3 @@ for vowel in vowels:
     for i in range(10):
         vowel_data[vowel][i] = vowels[vowel]["emotion_frequency"][i] / vowels[vowel]["vowel_frequency"]
 
-print(vowel_data)
